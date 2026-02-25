@@ -201,16 +201,66 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F5F0] text-[#141414] font-sans">
+    <div className="min-h-screen bg-[#F5F5F0] text-[#141414] font-sans relative overflow-hidden">
+      {/* Dynamic Background Blobs */}
+      <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <motion.div
+          animate={{
+            x: [0, 100, 0],
+            y: [0, 50, 0],
+            scale: [1, 1.2, 1],
+          }}
+          transition={{
+            duration: 20,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+          className="absolute -top-24 -left-24 w-96 h-96 bg-[#AAF0D1]/30 rounded-full blur-3xl"
+        />
+        <motion.div
+          animate={{
+            x: [0, -50, 0],
+            y: [0, 100, 0],
+            scale: [1, 1.1, 1],
+          }}
+          transition={{
+            duration: 25,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+          className="absolute top-1/2 -right-24 w-80 h-80 bg-blue-200/20 rounded-full blur-3xl"
+        />
+        <motion.div
+          animate={{
+            x: [0, 50, 0],
+            y: [0, -100, 0],
+            scale: [1, 1.3, 1],
+          }}
+          transition={{
+            duration: 30,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+          className="absolute bottom-0 left-1/4 w-72 h-72 bg-emerald-100/20 rounded-full blur-3xl"
+        />
+      </div>
+
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-md border-b border-black/5 z-50">
+      <nav className="fixed top-0 left-0 right-0 bg-white/60 backdrop-blur-xl border-b border-black/5 z-50">
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
-              <Languages className="text-white w-5 h-5" />
-            </div>
-            <span className="font-bold text-lg tracking-tight">LinguistContext</span>
-          </div>
+          <motion.div 
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="flex items-center gap-2 group cursor-pointer"
+          >
+            <motion.div 
+              whileHover={{ rotate: 15, scale: 1.1 }}
+              className="w-8 h-8 bg-[#AAF0D1] rounded-lg flex items-center justify-center shadow-sm"
+            >
+              <Languages className="text-black w-5 h-5" />
+            </motion.div>
+            <span className="font-bold text-lg tracking-tight group-hover:text-[#88d8b8] transition-colors">LinguistContext</span>
+          </motion.div>
           
           <div className="flex bg-black/5 p-1 rounded-full">
             {[
@@ -253,76 +303,80 @@ export default function App() {
               exit={{ opacity: 0, y: -10 }}
               className="space-y-8"
             >
-              <div className="max-w-2xl mx-auto text-center space-y-4">
-                <h1 className="text-4xl font-bold tracking-tight">What would you like to explore?</h1>
-                <p className="text-black/60">Enter a word, phrase, or topic to generate immersive learning contexts.</p>
-                <div className="space-y-4">
+              <div className="text-center space-y-12 py-12">
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.5 }}
+                  className="space-y-4"
+                >
+                  <h1 className="text-5xl md:text-6xl font-bold tracking-tight">
+                    What would you like to explore?
+                  </h1>
+                  <p className="text-xl text-black/50 max-w-2xl mx-auto">
+                    Enter a word, phrase, or topic to generate immersive learning contexts.
+                  </p>
+                </motion.div>
+                <div className="max-w-3xl mx-auto space-y-8">
                   <form onSubmit={handleSearch} className="relative group">
-                    <input
-                      type="text"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="e.g. Education, Climate Change, Coffee Shop..."
-                      className="w-full h-14 pl-14 pr-24 bg-white border border-black/10 rounded-2xl shadow-sm focus:ring-2 focus:ring-black/5 focus:border-black transition-all outline-none"
-                    />
-                    <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-black/30 group-focus-within:text-black transition-colors" />
-                    <div className="absolute right-24 top-1/2 -translate-y-1/2 flex items-center gap-2">
-                      {searchQuery && (
-                        <button 
-                          type="button"
-                          onClick={() => speak(searchQuery)}
-                          className="p-2 hover:bg-black/5 rounded-lg text-black/40 hover:text-black transition-colors"
-                        >
-                          <Volume2 className="w-5 h-5" />
-                        </button>
-                      )}
+                    <div className="absolute inset-0 bg-black/5 rounded-[2rem] blur-xl group-focus-within:bg-[#AAF0D1]/20 transition-all" />
+                    <div className="relative flex items-center bg-white border-4 border-black/5 rounded-2xl shadow-2xl overflow-hidden focus-within:border-[#AAF0D1] transition-all">
+                      <input
+                        type="text"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        placeholder="e.g. Education, Climate Change, Coffee Shop..."
+                        className="w-full h-16 pl-8 pr-32 bg-transparent border-none outline-none text-lg font-medium"
+                      />
+                      <button 
+                        disabled={isSearching}
+                        className="absolute right-2 top-2 bottom-2 px-8 bg-black text-white rounded-xl font-bold hover:bg-black/80 disabled:opacity-50 transition-all active:scale-95"
+                      >
+                        {isSearching ? '...' : 'Explore'}
+                      </button>
                     </div>
-                    <button 
-                      disabled={isSearching}
-                      className="absolute right-2 top-2 bottom-2 px-6 bg-black text-white rounded-xl font-medium hover:bg-black/80 disabled:opacity-50 transition-all"
-                    >
-                      {isSearching ? 'Generating...' : 'Explore'}
-                    </button>
                   </form>
 
-                  <div className="flex flex-col items-center gap-2">
-                    <div className="flex items-center gap-4">
+                  <div className="flex flex-col items-center gap-8">
+                    <div className="flex flex-col items-center gap-3">
                       <button 
                         onClick={handleTranslateQuery}
                         disabled={isTranslatingQuery || !searchQuery}
-                        className="text-[10px] font-bold uppercase tracking-widest text-black/40 hover:text-black flex items-center gap-1 transition-colors disabled:opacity-50"
+                        className="text-[10px] font-bold uppercase tracking-[0.3em] text-black/30 hover:text-black flex items-center gap-1 transition-colors disabled:opacity-50"
                       >
                         {isTranslatingQuery ? 'Translating...' : 'Translate'} <ChevronRight className="w-3 h-3" />
                       </button>
                       {queryTranslations && (
-                        <div className="flex gap-4 animate-in fade-in slide-in-from-left-2">
+                        <div className="flex gap-8 animate-in fade-in slide-in-from-top-2">
                           {Object.entries(queryTranslations).map(([lang, trans]) => (
-                            <div key={lang} className="flex items-center gap-1.5">
-                              <span className="text-[10px] font-bold text-black/30 uppercase">{lang}</span>
-                              <span className="text-sm font-medium">{trans}</span>
-                              <button onClick={() => speak(trans, lang as Language)} className="p-1 hover:bg-black/5 rounded"><Volume2 className="w-3 h-3" /></button>
+                            <div key={lang} className="flex flex-col items-center">
+                              <span className="text-[9px] font-bold text-black/20 uppercase tracking-tighter mb-1">{lang}</span>
+                              <div className="flex items-center gap-2">
+                                <span className="text-sm font-bold">{trans}</span>
+                                <button onClick={() => speak(trans, lang as Language)} className="p-1 hover:bg-black/5 rounded text-black/40"><Volume2 className="w-3 h-3" /></button>
+                              </div>
                             </div>
                           ))}
                         </div>
                       )}
                     </div>
-                  </div>
-                </div>
 
-                <div className="flex justify-center gap-3">
-                  {LEVELS.map((level) => (
-                    <button
-                      key={level}
-                      onClick={() => setDifficulty(level)}
-                      className={`px-6 py-2 rounded-xl text-sm font-bold tracking-widest transition-all ${
-                        difficulty === level 
-                          ? 'bg-black text-white shadow-lg scale-105' 
-                          : 'bg-white text-black/40 border border-black/5 hover:border-black/20'
-                      }`}
-                    >
-                      {level}
-                    </button>
-                  ))}
+                    <div className="flex bg-white/50 backdrop-blur p-1.5 rounded-2xl border border-black/5 shadow-sm">
+                      {LEVELS.map((level) => (
+                        <button
+                          key={level}
+                          onClick={() => setDifficulty(level)}
+                          className={`px-10 py-4 rounded-xl text-xs font-black uppercase tracking-widest transition-all ${
+                            difficulty === level 
+                              ? 'bg-black text-white shadow-xl scale-105' 
+                              : 'text-black/30 hover:text-black hover:bg-black/5'
+                          }`}
+                        >
+                          {level}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
 
