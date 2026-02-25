@@ -1,0 +1,5 @@
+{
+  "name": "LinguistContext - Multi-Language Context Learning System",
+  "description": "A context-driven language learning tool supporting English, German, Latin, and Chinese. Features AI-powered scene generation, structured notebooks, and interactive speech/grammar practice.",
+  "requestFramePermissions": ["microphone"]
+}
